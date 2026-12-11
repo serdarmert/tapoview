@@ -55,6 +55,11 @@ add_subdirectory("runner")
 
 # Generated plugin build rules, which manage building the plugins and adding
 # them to the application.
+# media_kit_libs_windows_video 1.0.11 uses TARGET add_custom_command without
+# an event keyword. Its commands rely on CMake's legacy POST_BUILD behavior.
+if(POLICY CMP0175)
+  set(CMAKE_POLICY_DEFAULT_CMP0175 OLD)
+endif()
 include(flutter/generated_plugins.cmake)
 
 

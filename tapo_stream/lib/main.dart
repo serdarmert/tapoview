@@ -1,4 +1,3 @@
-import 'package:bitsdojo_window/bitsdojo_window.dart';
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart';
 
@@ -15,26 +14,7 @@ Future<void> main() async {
   await WindowService.initialize();
 
   runApp(const TapoVisionApp());
-
-  doWhenWindowReady(() async {
-    final savedWindow = await WindowService.loadWindowState();
-
-    appWindow.minSize = const Size(1100, 700);
-
-    appWindow.size = Size(
-      savedWindow.width,
-      savedWindow.height,
-    );
-
-    appWindow.position = Offset(
-      savedWindow.left,
-      savedWindow.top,
-    );
-
-    appWindow.alignment = Alignment.center;
-
-    appWindow.show();
-  });
+  await WindowService.show();
 }
 
 class TapoVisionApp extends StatelessWidget {
@@ -46,9 +26,7 @@ class TapoVisionApp extends StatelessWidget {
       title: 'TapoVision',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      home: const SplashScreen(
-        nextScreen: DashboardScreen(),
-      ),
+      home: const SplashScreen(nextScreen: DashboardScreen()),
     );
   }
 }

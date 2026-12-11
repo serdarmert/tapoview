@@ -1,17 +1,19 @@
-# tapo_stream
+# TapoVision
 
-A new Flutter project.
+Windows desktop RTSP camera monitoring application built with Flutter and `media_kit`.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **RTSP Live Streaming** via `media_kit` / `media_kit_video` with stall recovery and live status indicators (`LIVE`, `CONNECTING`, `BUFFERING`, `RECONNECTING`, `OFFLINE`).
+- **Camera Management**: Add, edit, and remove cameras with configurable host/IP (IPv4, hostname, or IPv6), port, and stream path (`stream1` / `stream2`).
+- **Secure Credential Storage**: Non-sensitive metadata is persisted in `SharedPreferences`; usernames and passwords are stored in `FlutterSecureStorage`.
+- **Desktop Window Persistence**: Remembers window size and position across launches while guarding against minimized/off-screen bounds.
 
-A few resources to get you started if this is your first Flutter project:
+## Development
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```powershell
+flutter pub get
+flutter analyze
+flutter test
+flutter run -d windows
+```
